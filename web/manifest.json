@@ -1,6 +1,6 @@
 {
-    "name": "sianghio_mobprog",
-    "short_name": "sianghio_mobprog",
+    "name": "Sianghio Larpbook",
+    "short_name": "Sianghio Larpbook",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

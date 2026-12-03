@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
-// The main screen: a "facebook" app bar and a bottom navigation bar
-// (Home, Notifications). Tapping Home shows the newsfeed.
+// The main screen: an app bar whose title follows the selected tab,
+// and a bottom navigation bar (Home, Notifications, Profile, Settings).
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -18,7 +19,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+    NotificationScreen(),
+    Center(child: Text('Profile')),
+    Center(child: Text('Settings')),
+  ];
+
+  // Enhancement 2: the AppBar title changes with the selected tab.
+  static const List<String> _titles = <String>[
+    AppStrings.appName,
+    'Notifications',
+    'Profile',
+    'Settings',
   ];
 
   void _onItemTapped(int index) {
@@ -32,26 +43,34 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'facebook',
+          _titles[_selectedIndex],
           style: TextStyle(
             fontFamily: 'Klavika',
-            color: AppColors.facebookBlue,
+            color: AppColors.primary,
             fontSize: 28.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
       body: IndexedStack(index: _selectedIndex, children: _pages),
+      // Enhancement 3: more BottomNavigationBarItems.
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'Settings',
+          ),
         ],
         currentIndex: _selectedIndex,
-        selectedItemColor: AppColors.facebookBlue,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.grey,
         onTap: _onItemTapped,
       ),
     );

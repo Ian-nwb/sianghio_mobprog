@@ -17,6 +17,7 @@ class NewsFeedCard extends StatelessWidget {
     required this.text,
     required this.likes,
     this.imageAsset,
+    this.avatarAsset,
     required this.onLike,
   });
 
@@ -25,6 +26,7 @@ class NewsFeedCard extends StatelessWidget {
   final String text;
   final int likes;
   final String? imageAsset;
+  final String? avatarAsset;
   final VoidCallback onLike;
 
   @override
@@ -46,7 +48,12 @@ class NewsFeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: AppColors.lightGrey,
-                  backgroundImage: const AssetImage('assets/images/avatar.jpg'),
+                  backgroundImage: avatarAsset != null
+                      ? AssetImage(avatarAsset!)
+                      : null,
+                  child: avatarAsset == null
+                      ? const Icon(Icons.person, color: AppColors.grey)
+                      : null,
                 ),
                 SizedBox(width: 10.w),
                 Column(
@@ -104,7 +111,7 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.thumb_up,
-                  color: AppColors.facebookBlue,
+                  color: AppColors.primary,
                   size: 18,
                 ),
                 SizedBox(width: 4.w),
@@ -129,7 +136,7 @@ class NewsFeedCard extends StatelessWidget {
                   icon: Icons.thumb_up_outlined,
                   label: 'Like',
                   onTap: onLike,
-                  color: AppColors.facebookBlue,
+                  color: AppColors.primary,
                 ),
                 _ActionButton(
                   icon: Icons.comment_outlined,

@@ -25,10 +25,10 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: AppStrings.appName,
           theme: ThemeData(
             fontFamily: 'Frutiger',
-            primaryColor: AppColors.facebookBlue,
+            primaryColor: AppColors.primary,
             scaffoldBackgroundColor: AppColors.background,
             appBarTheme: const AppBarTheme(
               backgroundColor: AppColors.white,

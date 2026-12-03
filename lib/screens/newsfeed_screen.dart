@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/newsfeed_card.dart';
 
-// The newsfeed: a list of two posts.
+// The newsfeed: a list of 10 posts.
 // TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
 // and write your own post text.
 // TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
@@ -33,27 +33,26 @@ class NewsFeedScreen extends StatefulWidget {
 }
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
-  final List<Post> _posts = [
-    Post(
-      authorName: 'Ian Kenneth Sianghio',
-      date: 'December 1',
-      text: 'May Larper sa baba!',
-      likes: 100,
-      imageAsset: null,
-      avatarAsset: 'assets/images/avatar.png',
-    ),
-    Post(
-      authorName: "John Paul Dela Cruz",
-      date: 'December 2',
-      text: 'New Profile Picture! What do you think?',
-      likes: 200,
-      // TODO: Add an image file named post_image.png to assets/images/,
-      // or change this path to your own image. If the file is missing,
-      // the card shows a grey placeholder instead of crashing.
-      imageAsset: 'assets/images/post_image.png',
-      avatarAsset: 'assets/images/avatar2.png',
-    ),
-  ];
+  final List<Post> _posts = List.generate(
+    10,
+    (index) => index.isEven
+        ? Post(
+            authorName: 'Ian Kenneth Sianghio',
+            date: 'December ${10 - index}',
+            text: 'May Larper sa baba!',
+            likes: 100,
+            imageAsset: null,
+            avatarAsset: 'assets/images/avatar.jpg',
+          )
+        : Post(
+            authorName: 'John Paul Dela Cruz',
+            date: 'December ${10 - index}',
+            text: 'New Profile Picture! What do you think? (${(index + 1) ~/ 2})',
+            likes: 200,
+            imageAsset: 'assets/images/post_image.png',
+            avatarAsset: 'assets/images/avatar2.png',
+          ),
+  );
 
   void _likePost(int index) {
     setState(() {
