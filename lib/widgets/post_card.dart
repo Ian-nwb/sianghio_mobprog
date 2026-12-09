@@ -3,23 +3,22 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../models/post.dart';
 import '../utils/date_format.dart';
+import 'app_image.dart';
 import 'custom_text.dart';
 
-// One post in the newsfeed: avatar, name, date, post text,
-// an image only when the post has one, and the like, comment,
-// and share row.
+// One post: avatar, name, date, post text, an image only when the
+// post has one, and the like, comment, and share row.
+// Formerly newsfeed_card.dart. It is used in the newsfeed and,
+// for Enhancement 3, again as the wall posts on the Profile screen.
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({super.key, required this.post, required this.onLike});
+class PostCard extends StatelessWidget {
+  const PostCard({super.key, required this.post, required this.onLike});
 
   final Post post;
   final VoidCallback onLike;
 
   @override
   Widget build(BuildContext context) {
-    final avatar = post.avatarAsset;
-    final image = post.imageAsset;
-
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       color: AppColors.white,
@@ -31,14 +30,7 @@ class NewsFeedCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                CircleAvatar(
-                  radius: 20.r,
-                  backgroundColor: AppColors.primaryLight,
-                  backgroundImage: avatar != null ? AssetImage(avatar) : null,
-                  child: avatar == null
-                      ? const Icon(Icons.person, color: AppColors.primary)
-                      : null,
-                ),
+                AppAvatar(source: post.avatar, radius: 20.r),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
@@ -62,29 +54,16 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: 10.h),
             // Post text.
             CustomText(text: post.text),
-            // Post image, shown only when the post has one.
-            // If the image file is missing, a placeholder shows instead.
-            if (image != null) ...[
+            // Post image (asset or network), shown only when the post
+            // has one. If it fails to load, a placeholder shows instead.
+            if (hasImage(post.image)) ...[
               SizedBox(height: 10.h),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  image,
+                child: AppImage(
+                  source: post.image,
                   width: double.infinity,
                   height: 200.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: double.infinity,
-                      height: 200.h,
-                      color: AppColors.lightGrey,
-                      alignment: Alignment.center,
-                      child: const CustomText(
-                        text: 'Post image',
-                        color: AppColors.grey,
-                      ),
-                    );
-                  },
                 ),
               ),
             ],

@@ -8,8 +8,19 @@ const String _ianAvatar = 'assets/images/avatar.jpg';
 const String _johnPaulAvatar = 'assets/images/avatar2.png';
 const String _postImage = 'assets/images/post_image.png';
 
+// Network images (Enhancement 1). Bea's avatar is left empty on purpose
+// to show the fallback icon.
+const String _mariaAvatar = 'https://i.pravatar.cc/150?img=47';
+const String _carloAvatar = 'https://i.pravatar.cc/150?img=12';
+const String _andreaAvatar = 'https://i.pravatar.cc/150?img=45';
+const String _miguelAvatar = 'https://i.pravatar.cc/150?img=59';
+const String _beaAvatar = '';
+const String _coffeeImage = 'https://picsum.photos/seed/larpbook-coffee/800/500';
+const String _roadTripImage =
+    'https://picsum.photos/seed/larpbook-roadtrip/800/500';
+
 // 10 posts, newest first. Each one has its own values and date.
-// Only some posts have an image (imageAsset is null for the rest).
+// Only some posts have an image (image is null for the rest).
 // A function is used instead of a const list because the like count
 // of a post changes while the app runs.
 List<Post> samplePosts() => [
@@ -20,7 +31,7 @@ List<Post> samplePosts() => [
     likes: 128,
     comments: 24,
     shares: 3,
-    avatarAsset: _ianAvatar,
+    avatar: _ianAvatar,
   ),
   Post(
     authorName: 'John Paul Dela Cruz',
@@ -29,11 +40,12 @@ List<Post> samplePosts() => [
     likes: 214,
     comments: 57,
     shares: 6,
-    imageAsset: _postImage,
-    avatarAsset: _johnPaulAvatar,
+    image: _postImage,
+    avatar: _johnPaulAvatar,
   ),
   Post(
     authorName: 'Maria Clara Santos',
+    avatar: _mariaAvatar,
     date: DateTime(2026, 12, 2, 20, 5),
     text: 'Anyone else still debugging their ListView at this hour?',
     likes: 45,
@@ -47,11 +59,12 @@ List<Post> samplePosts() => [
     likes: 100,
     comments: 42,
     shares: 5,
-    imageAsset: _postImage,
-    avatarAsset: _ianAvatar,
+    image: _postImage,
+    avatar: _ianAvatar,
   ),
   Post(
     authorName: 'Carlo Reyes',
+    avatar: _carloAvatar,
     date: DateTime(2026, 12, 1, 18, 45),
     text: 'Study group for the mobile programming lab tomorrow, 4pm '
         'at the library. Message me if you want to join.',
@@ -61,12 +74,13 @@ List<Post> samplePosts() => [
   ),
   Post(
     authorName: 'Andrea Lim',
+    avatar: _andreaAvatar,
     date: DateTime(2026, 12, 1, 8, 20),
     text: 'Morning coffee before class. Have a good week everyone!',
     likes: 76,
     comments: 11,
     shares: 0,
-    imageAsset: _postImage,
+    image: _coffeeImage,
   ),
   Post(
     authorName: 'John Paul Dela Cruz',
@@ -75,10 +89,11 @@ List<Post> samplePosts() => [
     likes: 189,
     comments: 23,
     shares: 14,
-    avatarAsset: _johnPaulAvatar,
+    avatar: _johnPaulAvatar,
   ),
   Post(
     authorName: 'Bea Villanueva',
+    avatar: _beaAvatar,
     date: DateTime(2026, 11, 29, 21, 10),
     text: 'Finally got the emulator running without freezing my laptop.',
     likes: 58,
@@ -87,12 +102,13 @@ List<Post> samplePosts() => [
   ),
   Post(
     authorName: 'Miguel Torres',
+    avatar: _miguelAvatar,
     date: DateTime(2026, 11, 28, 11, 25),
     text: 'Weekend road trip photos coming soon.',
     likes: 97,
     comments: 20,
     shares: 4,
-    imageAsset: _postImage,
+    image: _roadTripImage,
   ),
   Post(
     authorName: 'Ian Kenneth Sianghio',
@@ -101,7 +117,7 @@ List<Post> samplePosts() => [
     likes: 150,
     comments: 36,
     shares: 8,
-    avatarAsset: _ianAvatar,
+    avatar: _ianAvatar,
   ),
 ];
 
@@ -112,16 +128,18 @@ const List<NotificationData> sampleNotifications = [
     post: 'Lab 2A done! Notifications tab is finally working.',
     description: 'liked your post.',
     time: '5m',
-    avatarAsset: _johnPaulAvatar,
+    avatar: _johnPaulAvatar,
   ),
   NotificationData(
     name: 'Maria Clara Santos',
+    avatar: _mariaAvatar,
     post: 'Lab 2A done! Notifications tab is finally working.',
     description: 'commented: "Congrats! Mine is still loading."',
     time: '12m',
   ),
   NotificationData(
     name: 'Carlo Reyes',
+    avatar: _carloAvatar,
     post: 'Lab 2A done! Notifications tab is finally working.',
     description: 'shared your post.',
     time: '30m',
@@ -131,28 +149,32 @@ const List<NotificationData> sampleNotifications = [
     post: 'New Profile Picture! What do you think?',
     description: 'added a new photo.',
     time: '8h',
-    avatarAsset: _johnPaulAvatar,
+    avatar: _johnPaulAvatar,
   ),
   NotificationData(
     name: 'Andrea Lim',
+    avatar: _andreaAvatar,
     post: 'New Profile Picture! What do you think?',
     description: 'commented: "Looking good, JP!"',
     time: '8h',
   ),
   NotificationData(
     name: 'Maria Clara Santos',
+    avatar: _mariaAvatar,
     post: 'Anyone else still debugging their ListView at this hour?',
     description: 'posted a new status.',
     time: '21h',
   ),
   NotificationData(
     name: 'Bea Villanueva',
+    avatar: _beaAvatar,
     post: 'May Larper sa baba!',
     description: 'reacted to your post.',
     time: '1d',
   ),
   NotificationData(
     name: 'Miguel Torres',
+    avatar: _miguelAvatar,
     post: 'May Larper sa baba!',
     description: 'commented: "Sino yan? Haha"',
     time: '1d',
@@ -162,28 +184,32 @@ const List<NotificationData> sampleNotifications = [
     post: 'May Larper sa baba!',
     description: 'tagged you in a comment.',
     time: '1d',
-    avatarAsset: _johnPaulAvatar,
+    avatar: _johnPaulAvatar,
   ),
   NotificationData(
     name: 'Carlo Reyes',
+    avatar: _carloAvatar,
     post: 'Study group for the mobile programming lab tomorrow, 4pm.',
     description: 'invited you to the study group.',
     time: '2d',
   ),
   NotificationData(
     name: 'Maria Clara Santos',
+    avatar: _mariaAvatar,
     post: 'Study group for the mobile programming lab tomorrow, 4pm.',
     description: 'is going to the study group.',
     time: '2d',
   ),
   NotificationData(
     name: 'Andrea Lim',
+    avatar: _andreaAvatar,
     post: 'Morning coffee before class. Have a good week everyone!',
     description: 'posted a new photo.',
     time: '2d',
   ),
   NotificationData(
     name: 'Bea Villanueva',
+    avatar: _beaAvatar,
     post: 'Morning coffee before class. Have a good week everyone!',
     description: 'liked a post you commented on.',
     time: '2d',
@@ -193,40 +219,46 @@ const List<NotificationData> sampleNotifications = [
     post: 'Happy Bonifacio Day! No classes today, rest well.',
     description: 'posted a new status.',
     time: '3d',
-    avatarAsset: _johnPaulAvatar,
+    avatar: _johnPaulAvatar,
   ),
   NotificationData(
     name: 'Miguel Torres',
+    avatar: _miguelAvatar,
     post: 'Happy Bonifacio Day! No classes today, rest well.',
     description: 'shared John Paul\'s post.',
     time: '3d',
   ),
   NotificationData(
     name: 'Bea Villanueva',
+    avatar: _beaAvatar,
     post: 'Finally got the emulator running without freezing my laptop.',
     description: 'posted a new status.',
     time: '4d',
   ),
   NotificationData(
     name: 'Carlo Reyes',
+    avatar: _carloAvatar,
     post: 'Finally got the emulator running without freezing my laptop.',
     description: 'commented: "Lower the Gradle memory, it helps."',
     time: '4d',
   ),
   NotificationData(
     name: 'Miguel Torres',
+    avatar: _miguelAvatar,
     post: 'Weekend road trip photos coming soon.',
     description: 'posted a new photo.',
     time: '5d',
   ),
   NotificationData(
     name: 'Andrea Lim',
+    avatar: _andreaAvatar,
     post: 'Welcome to Sianghio Larpbook! First post on my own app.',
     description: 'liked your post.',
     time: '6d',
   ),
   NotificationData(
     name: 'Maria Clara Santos',
+    avatar: _mariaAvatar,
     post: 'Welcome to Sianghio Larpbook! First post on my own app.',
     description: 'sent you a friend request.',
     time: '6d',

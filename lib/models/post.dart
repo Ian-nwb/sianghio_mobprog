@@ -1,5 +1,5 @@
-// The data for one newsfeed post.
-// The UI (NewsFeedCard) only displays these values, so adding or
+// The data for one post.
+// The UI (PostCard) only displays these values, so adding or
 // changing a post never means touching widget code.
 
 class Post {
@@ -10,8 +10,8 @@ class Post {
     required this.likes,
     required this.comments,
     required this.shares,
-    this.imageAsset,
-    this.avatarAsset,
+    this.image,
+    this.avatar,
   });
 
   final String authorName;
@@ -21,7 +21,10 @@ class Post {
   final int comments;
   final int shares;
 
-  // Null means the post has no image, so the card skips the image area.
-  final String? imageAsset;
-  final String? avatarAsset;
+  // An asset path or a network URL. Empty or null means the post has
+  // no image, so the card skips the image area.
+  final String? image;
+
+  // An asset path or a network URL. Empty or null shows a person icon.
+  final String? avatar;
 }

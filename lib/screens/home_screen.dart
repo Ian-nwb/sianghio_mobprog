@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 // The main screen: an app bar whose title follows the selected tab,
 // and a bottom navigation bar (Home, Notifications, Profile, Settings).
@@ -20,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
     NotificationScreen(),
-    Center(child: Text('Profile')),
+    ProfileScreen(),
     Center(child: Text('Settings')),
   ];
 

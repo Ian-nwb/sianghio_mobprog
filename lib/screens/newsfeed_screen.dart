@@ -1,35 +1,26 @@
 import 'package:flutter/material.dart';
-import '../data/sample_data.dart';
-import '../models/post.dart';
-import '../widgets/newsfeed_card.dart';
+import '../data/post_store.dart';
+import '../widgets/post_card.dart';
 
-// The newsfeed: 10 posts built with ListView.builder.
+// The newsfeed: all the posts built with ListView.builder.
+// The posts come from the shared postStore, and ListenableBuilder
+// rebuilds the list when a post is liked.
 
-class NewsFeedScreen extends StatefulWidget {
+class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
 
   @override
-  State<NewsFeedScreen> createState() => _NewsFeedScreenState();
-}
-
-class _NewsFeedScreenState extends State<NewsFeedScreen> {
-  final List<Post> _posts = samplePosts();
-
-  void _likePost(int index) {
-    setState(() {
-      _posts[index].likes += 1;
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: _posts.length,
-      itemBuilder: (context, index) {
-        final post = _posts[index];
-        return NewsFeedCard(
-          post: post,
-          onLike: () => _likePost(index),
+    return ListenableBuilder(
+      listenable: postStore,
+      builder: (context, _) {
+        final posts = postStore.posts;
+        return ListView.builder(
+          itemCount: posts.length,
+          itemBuilder: (context, index) {
+            final post = posts[index];
+            return PostCard(post: post, onLike: () => postStore.like(post));
+          },
         );
       },
     );

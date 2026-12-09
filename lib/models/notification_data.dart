@@ -7,12 +7,14 @@ class NotificationData {
     required this.post,
     required this.description,
     required this.time,
-    this.avatarAsset,
+    this.avatar,
   });
 
   final String name;
   final String post;
   final String description;
   final String time;
-  final String? avatarAsset;
+
+  // An asset path or a network URL. Empty or null shows a person icon.
+  final String? avatar;
 }
