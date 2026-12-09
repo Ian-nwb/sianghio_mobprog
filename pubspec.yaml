@@ -1,5 +1,5 @@
 name: sianghio_mobprog
-description: "A new Flutter project."
+description: "Sianghio Larpbook, a social media app for Mobile Programming."
 publish_to: 'none'
 version: 0.1.0
 
@@ -9,8 +9,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # TODO: Replace 'surname' in the name above with your own surname.
-  # Example: name: castaneda_mobprog
   flutter_screenutil: ^5.9.3
   provider: ^6.1.5+1
 
@@ -22,7 +20,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/icons/
     - assets/images/
   fonts:
     - family: Klavika

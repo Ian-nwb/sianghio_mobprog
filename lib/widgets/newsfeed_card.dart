@@ -1,36 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../models/post.dart';
+import '../utils/date_format.dart';
 import 'custom_text.dart';
 
 // One post in the newsfeed: avatar, name, date, post text,
-// an optional image, and the like, comment, and share row.
-// Enhancement 1: the image area uses the Image widget.
-// Enhancement 2: the avatar uses a profile image.
-// Enhancement 3: the like and comment buttons are widgets.
+// an image only when the post has one, and the like, comment,
+// and share row.
 
 class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
-    super.key,
-    required this.authorName,
-    required this.date,
-    required this.text,
-    required this.likes,
-    this.imageAsset,
-    this.avatarAsset,
-    required this.onLike,
-  });
+  const NewsFeedCard({super.key, required this.post, required this.onLike});
 
-  final String authorName;
-  final String date;
-  final String text;
-  final int likes;
-  final String? imageAsset;
-  final String? avatarAsset;
+  final Post post;
   final VoidCallback onLike;
 
   @override
   Widget build(BuildContext context) {
+    final avatar = post.avatarAsset;
+    final image = post.imageAsset;
+
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       color: AppColors.white,
@@ -42,52 +31,45 @@ class NewsFeedCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
                 CircleAvatar(
                   radius: 20.r,
-                  backgroundColor: AppColors.lightGrey,
-                  backgroundImage: avatarAsset != null
-                      ? AssetImage(avatarAsset!)
-                      : null,
-                  child: avatarAsset == null
-                      ? const Icon(Icons.person, color: AppColors.grey)
+                  backgroundColor: AppColors.primaryLight,
+                  backgroundImage: avatar != null ? AssetImage(avatar) : null,
+                  child: avatar == null
+                      ? const Icon(Icons.person, color: AppColors.primary)
                       : null,
                 ),
                 SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: authorName,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    CustomText(
-                      text: date,
-                      fontSize: 13,
-                      color: AppColors.grey,
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: post.authorName,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      CustomText(
+                        text: formatPostDate(post.date),
+                        fontSize: 13,
+                        color: AppColors.grey,
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
                 const Icon(Icons.more_horiz, color: AppColors.grey),
               ],
             ),
             SizedBox(height: 10.h),
             // Post text.
-            CustomText(text: text),
-            SizedBox(height: 10.h),
+            CustomText(text: post.text),
             // Post image, shown only when the post has one.
-            // TODO (Enhancement 1): Use a widget for the area of images.
-            // The Image widget shows the image only when imageAsset
-            // is not null. See: Image class, widgets library, Dart API.
-            // If the image file is missing, a grey placeholder shows.
-            if (imageAsset != null)
+            // If the image file is missing, a placeholder shows instead.
+            if (image != null) ...[
+              SizedBox(height: 10.h),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
                 child: Image.asset(
-                  imageAsset!,
+                  image,
                   width: double.infinity,
                   height: 200.h,
                   fit: BoxFit.cover,
@@ -105,6 +87,7 @@ class NewsFeedCard extends StatelessWidget {
                   },
                 ),
               ),
+            ],
             SizedBox(height: 10.h),
             // Likes, comments, and shares.
             Row(
@@ -115,44 +98,53 @@ class NewsFeedCard extends StatelessWidget {
                   size: 18,
                 ),
                 SizedBox(width: 4.w),
-                CustomText(text: '$likes'),
-                const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
-                  fontSize: 13,
-                  color: AppColors.grey,
+                CustomText(text: '${post.likes}'),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    '${post.comments} Comments   ${post.shares} Shares',
+                    textAlign: TextAlign.right,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13.sp, color: AppColors.grey),
+                  ),
                 ),
               ],
             ),
             const Divider(),
             // Like, Comment, and Share buttons.
-            // TODO (Enhancement 3): Change the like and comment icon
-            // buttons into widget-based buttons. They are already
-            // widgets below; style them to match the example output.
+            // Each button takes an equal third of the row so they fit
+            // on small screens.
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _ActionButton(
-                  icon: Icons.thumb_up_outlined,
-                  label: 'Like',
-                  onTap: onLike,
-                  color: AppColors.primary,
+                Expanded(
+                  child: _ActionButton(
+                    icon: Icons.thumb_up_outlined,
+                    label: 'Like',
+                    onTap: onLike,
+                    color: AppColors.primary,
+                  ),
                 ),
-                _ActionButton(
-                  icon: Icons.comment_outlined,
-                  label: 'Comment',
-                  onTap: () {},
+                Expanded(
+                  child: _ActionButton(
+                    icon: Icons.comment_outlined,
+                    label: 'Comment',
+                    onTap: () {},
+                  ),
                 ),
-                _ActionButton(
-                  icon: Icons.share_outlined,
-                  label: 'Share',
-                  onTap: () {},
+                Expanded(
+                  child: _ActionButton(
+                    icon: Icons.share_outlined,
+                    label: 'Share',
+                    onTap: () {},
+                  ),
                 ),
               ],
             ),
             SizedBox(height: 8.h),
             // Write a comment field.
             Container(
+              width: double.infinity,
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
                 color: AppColors.lightGrey,
@@ -190,13 +182,16 @@ class _ActionButton extends StatelessWidget {
       onPressed: onTap,
       style: TextButton.styleFrom(
         foregroundColor: color,
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6.r),
         ),
       ),
       icon: Icon(icon, color: color, size: 20),
-      label: CustomText(text: label, color: color),
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: CustomText(text: label, color: color),
+      ),
     );
   }
 }

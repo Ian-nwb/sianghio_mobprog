@@ -4,9 +4,7 @@ import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 
-// App entry.
-// TODO: In pubspec.yaml, replace 'surname' with your own surname
-// (name: surname_mobprog). The folder name is surname_mobprog.
+// App entry for Sianghio Larpbook.
 
 void main() {
   runApp(const MyApp());
