@@ -8,14 +8,25 @@ const String _ianAvatar = 'assets/images/avatar.jpg';
 const String _johnPaulAvatar = 'assets/images/avatar2.png';
 const String _postImage = 'assets/images/post_image.png';
 
-// Network images (Enhancement 1). Bea's avatar is left empty on purpose
-// to show the fallback icon.
-const String _mariaAvatar = 'https://i.pravatar.cc/150?img=47';
-const String _carloAvatar = 'https://i.pravatar.cc/150?img=12';
-const String _andreaAvatar = 'https://i.pravatar.cc/150?img=45';
-const String _miguelAvatar = 'https://i.pravatar.cc/150?img=59';
-const String _beaAvatar = '';
-const String _coffeeImage = 'https://picsum.photos/seed/larpbook-coffee/800/500';
+// Network images (Enhancement 1): avatars with each person's initials.
+// Eunich's avatar is left empty on purpose to show the fallback icon.
+const String _trishaAvatar =
+    'https://ui-avatars.com/api/?name=Trisha+Neverio&background=FF1900&color=fff&format=png';
+const String _yagodaAvatar =
+    'https://ui-avatars.com/api/?name=Yagoda+Maratas&background=FF1900&color=fff&format=png';
+const String _ceejhayAvatar =
+    'https://ui-avatars.com/api/?name=Ceejhay+Caponga&background=FF1900&color=fff&format=png';
+const String _ivanAvatar =
+    'https://ui-avatars.com/api/?name=Ivan+Alonsagay&background=FF1900&color=fff&format=png';
+const String _nessyAvatar =
+    'https://ui-avatars.com/api/?name=Nessy+Lagudgud&background=FF1900&color=fff&format=png';
+const String _angeliqueAvatar =
+    'https://ui-avatars.com/api/?name=Angelique+Tenoso&background=FF1900&color=fff&format=png';
+const String _mikaAvatar =
+    'https://ui-avatars.com/api/?name=Mika+Manimbo&background=FF1900&color=fff&format=png';
+const String _eunichAvatar = '';
+const String _coffeeImage =
+    'https://picsum.photos/seed/larpbook-coffee/800/500';
 const String _roadTripImage =
     'https://picsum.photos/seed/larpbook-roadtrip/800/500';
 
@@ -44,8 +55,8 @@ List<Post> samplePosts() => [
     avatar: _johnPaulAvatar,
   ),
   Post(
-    authorName: 'Maria Clara Santos',
-    avatar: _mariaAvatar,
+    authorName: 'Trisha Neverio',
+    avatar: _trishaAvatar,
     date: DateTime(2026, 12, 2, 20, 5),
     text: 'Anyone else still debugging their ListView at this hour?',
     likes: 45,
@@ -63,18 +74,19 @@ List<Post> samplePosts() => [
     avatar: _ianAvatar,
   ),
   Post(
-    authorName: 'Carlo Reyes',
-    avatar: _carloAvatar,
+    authorName: 'Yagoda Maratas',
+    avatar: _yagodaAvatar,
     date: DateTime(2026, 12, 1, 18, 45),
-    text: 'Study group for the mobile programming lab tomorrow, 4pm '
+    text:
+        'Study group for the mobile programming lab tomorrow, 4pm '
         'at the library. Message me if you want to join.',
     likes: 32,
     comments: 9,
     shares: 2,
   ),
   Post(
-    authorName: 'Andrea Lim',
-    avatar: _andreaAvatar,
+    authorName: 'Ceejhay Caponga',
+    avatar: _ceejhayAvatar,
     date: DateTime(2026, 12, 1, 8, 20),
     text: 'Morning coffee before class. Have a good week everyone!',
     likes: 76,
@@ -83,17 +95,17 @@ List<Post> samplePosts() => [
     image: _coffeeImage,
   ),
   Post(
-    authorName: 'John Paul Dela Cruz',
+    authorName: 'Ivan Alonsagay',
     date: DateTime(2026, 11, 30, 15, 0),
     text: 'Happy Bonifacio Day! No classes today, rest well.',
     likes: 189,
     comments: 23,
     shares: 14,
-    avatar: _johnPaulAvatar,
+    avatar: _ivanAvatar,
   ),
   Post(
-    authorName: 'Bea Villanueva',
-    avatar: _beaAvatar,
+    authorName: 'Eunich John Sese',
+    avatar: _eunichAvatar,
     date: DateTime(2026, 11, 29, 21, 10),
     text: 'Finally got the emulator running without freezing my laptop.',
     likes: 58,
@@ -101,8 +113,8 @@ List<Post> samplePosts() => [
     shares: 1,
   ),
   Post(
-    authorName: 'Miguel Torres',
-    avatar: _miguelAvatar,
+    authorName: 'Nessy Lagudgud',
+    avatar: _nessyAvatar,
     date: DateTime(2026, 11, 28, 11, 25),
     text: 'Weekend road trip photos coming soon.',
     likes: 97,
@@ -131,15 +143,15 @@ const List<NotificationData> sampleNotifications = [
     avatar: _johnPaulAvatar,
   ),
   NotificationData(
-    name: 'Maria Clara Santos',
-    avatar: _mariaAvatar,
+    name: 'Trisha Neverio',
+    avatar: _trishaAvatar,
     post: 'Lab 2A done! Notifications tab is finally working.',
     description: 'commented: "Congrats! Mine is still loading."',
     time: '12m',
   ),
   NotificationData(
-    name: 'Carlo Reyes',
-    avatar: _carloAvatar,
+    name: 'Yagoda Maratas',
+    avatar: _yagodaAvatar,
     post: 'Lab 2A done! Notifications tab is finally working.',
     description: 'shared your post.',
     time: '30m',
@@ -152,29 +164,29 @@ const List<NotificationData> sampleNotifications = [
     avatar: _johnPaulAvatar,
   ),
   NotificationData(
-    name: 'Andrea Lim',
-    avatar: _andreaAvatar,
+    name: 'Angelique Tenoso',
+    avatar: _angeliqueAvatar,
     post: 'New Profile Picture! What do you think?',
     description: 'commented: "Looking good, JP!"',
     time: '8h',
   ),
   NotificationData(
-    name: 'Maria Clara Santos',
-    avatar: _mariaAvatar,
+    name: 'Trisha Neverio',
+    avatar: _trishaAvatar,
     post: 'Anyone else still debugging their ListView at this hour?',
     description: 'posted a new status.',
     time: '21h',
   ),
   NotificationData(
-    name: 'Bea Villanueva',
-    avatar: _beaAvatar,
+    name: 'Mika Manimbo',
+    avatar: _mikaAvatar,
     post: 'May Larper sa baba!',
     description: 'reacted to your post.',
     time: '1d',
   ),
   NotificationData(
-    name: 'Miguel Torres',
-    avatar: _miguelAvatar,
+    name: 'Nessy Lagudgud',
+    avatar: _nessyAvatar,
     post: 'May Larper sa baba!',
     description: 'commented: "Sino yan? Haha"',
     time: '1d',
@@ -187,78 +199,78 @@ const List<NotificationData> sampleNotifications = [
     avatar: _johnPaulAvatar,
   ),
   NotificationData(
-    name: 'Carlo Reyes',
-    avatar: _carloAvatar,
+    name: 'Yagoda Maratas',
+    avatar: _yagodaAvatar,
     post: 'Study group for the mobile programming lab tomorrow, 4pm.',
     description: 'invited you to the study group.',
     time: '2d',
   ),
   NotificationData(
-    name: 'Maria Clara Santos',
-    avatar: _mariaAvatar,
+    name: 'Trisha Neverio',
+    avatar: _trishaAvatar,
     post: 'Study group for the mobile programming lab tomorrow, 4pm.',
     description: 'is going to the study group.',
     time: '2d',
   ),
   NotificationData(
-    name: 'Andrea Lim',
-    avatar: _andreaAvatar,
+    name: 'Ceejhay Caponga',
+    avatar: _ceejhayAvatar,
     post: 'Morning coffee before class. Have a good week everyone!',
     description: 'posted a new photo.',
     time: '2d',
   ),
   NotificationData(
-    name: 'Bea Villanueva',
-    avatar: _beaAvatar,
+    name: 'Eunich John Sese',
+    avatar: _eunichAvatar,
     post: 'Morning coffee before class. Have a good week everyone!',
     description: 'liked a post you commented on.',
     time: '2d',
   ),
   NotificationData(
-    name: 'John Paul Dela Cruz',
+    name: 'Ivan Alonsagay',
     post: 'Happy Bonifacio Day! No classes today, rest well.',
     description: 'posted a new status.',
     time: '3d',
-    avatar: _johnPaulAvatar,
+    avatar: _ivanAvatar,
   ),
   NotificationData(
-    name: 'Miguel Torres',
-    avatar: _miguelAvatar,
+    name: 'Angelique Tenoso',
+    avatar: _angeliqueAvatar,
     post: 'Happy Bonifacio Day! No classes today, rest well.',
-    description: 'shared John Paul\'s post.',
+    description: 'shared Ivan\'s post.',
     time: '3d',
   ),
   NotificationData(
-    name: 'Bea Villanueva',
-    avatar: _beaAvatar,
+    name: 'Eunich John Sese',
+    avatar: _eunichAvatar,
     post: 'Finally got the emulator running without freezing my laptop.',
     description: 'posted a new status.',
     time: '4d',
   ),
   NotificationData(
-    name: 'Carlo Reyes',
-    avatar: _carloAvatar,
+    name: 'Yagoda Maratas',
+    avatar: _yagodaAvatar,
     post: 'Finally got the emulator running without freezing my laptop.',
     description: 'commented: "Lower the Gradle memory, it helps."',
     time: '4d',
   ),
   NotificationData(
-    name: 'Miguel Torres',
-    avatar: _miguelAvatar,
+    name: 'Nessy Lagudgud',
+    avatar: _nessyAvatar,
     post: 'Weekend road trip photos coming soon.',
     description: 'posted a new photo.',
     time: '5d',
   ),
   NotificationData(
-    name: 'Andrea Lim',
-    avatar: _andreaAvatar,
+    name: 'Mika Manimbo',
+    avatar: _mikaAvatar,
     post: 'Welcome to Sianghio Larpbook! First post on my own app.',
     description: 'liked your post.',
     time: '6d',
   ),
   NotificationData(
-    name: 'Maria Clara Santos',
-    avatar: _mariaAvatar,
+    name: 'Angelique Tenoso',
+    avatar: _angeliqueAvatar,
     post: 'Welcome to Sianghio Larpbook! First post on my own app.',
     description: 'sent you a friend request.',
     time: '6d',
