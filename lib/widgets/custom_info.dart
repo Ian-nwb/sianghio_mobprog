@@ -1,39 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import 'app_image.dart';
 import 'custom_text.dart';
 
-// One row of information: a picture or an icon, a title, up to two
-// lines under it, and an optional text on the right.
+// One row of information: a picture or an icon, the name, the post,
+// the description, and an optional time on the right.
 // Formerly notification.dart. It shows each notification, and it is
 // reused for the rows of the About tab on the Profile screen.
 
 class CustomInfo extends StatelessWidget {
   const CustomInfo({
     super.key,
-    required this.title,
-    this.subtitle,
-    this.detail,
-    this.image,
+    required this.name,
+    this.post,
+    this.description,
+    this.imageUrl,
     this.icon,
-    this.trailing,
+    this.time,
   });
 
-  final String title;
-  final String? subtitle;
-  final String? detail;
+  final String name;
+  final String? post;
+  final String? description;
 
-  // An asset path or network URL for the picture on the left.
-  // Ignored when an icon is given.
-  final String? image;
+  // An asset path or network URL for the picture on the left
+  // (Enhancement 1). Ignored when an icon is given.
+  final String? imageUrl;
   final IconData? icon;
-  final String? trailing;
+  final String? time;
 
   @override
   Widget build(BuildContext context) {
-    final subtitle = this.subtitle;
-    final detail = this.detail;
+    final post = this.post;
+    final description = this.description;
+    final time = this.time;
 
     return Card(
       margin: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
@@ -45,36 +45,33 @@ class CustomInfo extends StatelessWidget {
                 backgroundColor: AppColors.primaryLight,
                 child: Icon(icon, color: AppColors.primary),
               )
-            : AppAvatar(source: image, radius: 22.r),
-        title: CustomText(text: title, fontWeight: FontWeight.bold),
-        subtitle: subtitle == null && detail == null
+            : AppAvatar(source: imageUrl, radius: 22.r),
+        title: CustomText(text: name, fontWeight: FontWeight.bold),
+        subtitle: post == null && description == null
             ? null
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (subtitle != null)
+                  if (post != null)
                     Text(
-                      subtitle,
-                      maxLines: detail == null ? 3 : 1,
+                      post,
+                      maxLines: description == null ? 3 : 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: AppColors.black,
-                      ),
+                      style: TextStyle(fontSize: 14.sp, color: AppColors.black),
                     ),
-                  if (detail != null)
+                  if (description != null)
                     CustomText(
-                      text: detail,
+                      text: description,
                       fontSize: 13,
                       color: AppColors.grey,
                     ),
                 ],
               ),
-        trailing: trailing == null
+        trailing: time == null
             ? null
-            : CustomText(text: trailing!, fontSize: 12, color: AppColors.grey),
-        isThreeLine: subtitle != null && detail != null,
+            : CustomText(text: time, fontSize: 12, color: AppColors.grey),
+        isThreeLine: post != null && description != null,
       ),
     );
   }

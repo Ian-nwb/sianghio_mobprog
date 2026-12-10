@@ -1,21 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import '../models/post.dart';
-import '../utils/date_format.dart';
-import 'app_image.dart';
 import 'custom_text.dart';
 
-// One post: avatar, name, date, post text, an image only when the
-// post has one, and the like, comment, and share row.
+// One post: profile picture, name, date, post text, an image only when
+// the post has one, and the like, comment, and share row.
 // Formerly newsfeed_card.dart. It is used in the newsfeed and,
 // for Enhancement 3, again as the wall posts on the Profile screen.
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key, required this.post, required this.onLike});
+  const PostCard({
+    super.key,
+    required this.userName,
+    required this.postContent,
+    required this.date,
+    required this.numOfLikes,
+    this.numOfComments = 0,
+    this.numOfShares = 0,
+    this.imageUrl,
+    this.profileImageUrl,
+    this.onLike,
+  });
 
-  final Post post;
-  final VoidCallback onLike;
+  final String userName;
+  final String postContent;
+  final DateTime date;
+  final int numOfLikes;
+  final int numOfComments;
+  final int numOfShares;
+
+  // Asset paths or network URLs (Enhancement 1).
+  final String? imageUrl;
+  final String? profileImageUrl;
+
+  final VoidCallback? onLike;
 
   @override
   Widget build(BuildContext context) {
@@ -27,21 +45,18 @@ class PostCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Avatar, name, and date.
+            // Profile picture, name, and date.
             Row(
               children: [
-                AppAvatar(source: post.avatar, radius: 20.r),
+                AppAvatar(source: profileImageUrl, radius: 20.r),
                 SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      CustomText(text: userName, fontWeight: FontWeight.bold),
                       CustomText(
-                        text: post.authorName,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      CustomText(
-                        text: formatPostDate(post.date),
+                        text: formatPostDate(date),
                         fontSize: 13,
                         color: AppColors.grey,
                       ),
@@ -53,15 +68,15 @@ class PostCard extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
             // Post text.
-            CustomText(text: post.text),
+            CustomText(text: postContent),
             // Post image (asset or network), shown only when the post
             // has one. If it fails to load, a placeholder shows instead.
-            if (hasImage(post.image)) ...[
+            if (hasImage(imageUrl)) ...[
               SizedBox(height: 10.h),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
                 child: AppImage(
-                  source: post.image,
+                  source: imageUrl,
                   width: double.infinity,
                   height: 200.h,
                 ),
@@ -71,17 +86,13 @@ class PostCard extends StatelessWidget {
             // Likes, comments, and shares.
             Row(
               children: [
-                const Icon(
-                  Icons.thumb_up,
-                  color: AppColors.primary,
-                  size: 18,
-                ),
+                const Icon(Icons.thumb_up, color: AppColors.primary, size: 18),
                 SizedBox(width: 4.w),
-                CustomText(text: '${post.likes}'),
+                CustomText(text: '$numOfLikes'),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    '${post.comments} Comments   ${post.shares} Shares',
+                    '$numOfComments Comments   $numOfShares Shares',
                     textAlign: TextAlign.right,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -100,7 +111,7 @@ class PostCard extends StatelessWidget {
                   child: _ActionButton(
                     icon: Icons.thumb_up_outlined,
                     label: 'Like',
-                    onTap: onLike,
+                    onTap: onLike ?? () {},
                     color: AppColors.primary,
                   ),
                 ),
@@ -141,6 +152,29 @@ class PostCard extends StatelessWidget {
   }
 }
 
+// Formats a post date like "Dec 3, 2026 · 5:15 PM".
+String formatPostDate(DateTime date) {
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  final hour = date.hour % 12 == 0 ? 12 : date.hour % 12;
+  final minute = date.minute.toString().padLeft(2, '0');
+  final period = date.hour < 12 ? 'AM' : 'PM';
+  return '${months[date.month - 1]} ${date.day}, ${date.year} · '
+      '$hour:$minute $period';
+}
+
 // A small like, comment, or share button.
 class _ActionButton extends StatelessWidget {
   const _ActionButton({
@@ -162,9 +196,7 @@ class _ActionButton extends StatelessWidget {
       style: TextButton.styleFrom(
         foregroundColor: color,
         padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6.r),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.r)),
       ),
       icon: Icon(icon, color: color, size: 20),
       label: FittedBox(
